@@ -187,9 +187,9 @@ footer{margin-top:8px;padding-top:14px;border-top:1px solid var(--line);font-siz
 <footer id="ft"></footer>
 </div>
 
-<script id="conf" type="application/json">{"modo": "mina", "wa": {"num": "528421486235", "tel": "842 148 6235"}, "rot": {"ancla": "2026-11-18", "bloque": 10, "orden": {"I": 0, "II": 1, "III": 2}}, "title": "Tablero Supervisión Mina", "sub": "Mina Aranzazu · Operaciones", "hoja": "OPERACIONES", "secK": "Actividades críticas", "secO": "Otras actividades", "kpiK": "en críticas", "act": {"GROUND SUPPORT": ["Ancladores", "Ground Support · Jumbo anclador", 1], "DEVELOPMENT": ["Lineales", "Development · Jumbo lineal", 2], "MUCK": ["Scooperos", "Muck · Scoop tram", 3], "HAULAGE": ["Camiones bajo perfil", "Haulage"], "VOLADURAS": ["Voladuras", ""], "RETRO EXCAVADORA": ["Retroexcavadora y servicios", ""], "BL": ["Barrenación larga", "BL · Simba, inyección y voladuras"], "CONCRETO": ["Concreto", "Alpha y trompo"], "ACARREO": ["Acarreo y apoyo", ""], "MINERO CONTINUO": ["Minero continuo", ""]}, "acceso": {"clientId": "", "tenant": "cominvi.com", "dueno": "carlos.torreblanca@cominvi.com", "dominios": ["cominvi.com"], "drive": "b!Bza5sahU602uuqM08-zTWI6bkkAClr1GrNJV-zb2vLRGO5ByzSSyRrQAsRh48i1m", "items": {"carpeta": "01DJBM6VW2IIGPGSLA3NEJVCGV7OD7F2KD", "mina": "01DJBM6VQ2BPTPH3NCDFALZ2ZPCLPOBHKA", "mantenimiento": "01DJBM6VQSZZXOHUWN2JGY4U2FS3LSB6JQ", "accesos": "01DJBM6VVUB7T55OJEPJFJEFMPSRA7ONU3"}, "urls": {"mina": "https://carlostorreblanca-oss.github.io/Tablero-Supervision-Mina/", "mantenimiento": "https://carlostorreblanca-oss.github.io/Tablero-Supervision-Mantenimiento/"}, "inactividadMin": 10, "pedirContrasena": true, "tablero": "mina"}}</script>
+<script id="conf" type="application/json">{"modo": "mina", "wa": {"num": "528421486235", "tel": "842 148 6235"}, "rot": {"ancla": "2026-11-18", "bloque": 10, "orden": {"I": 0, "II": 1, "III": 2}}, "title": "Tablero Supervisión Mina", "sub": "Mina Aranzazu · Operaciones", "hoja": "OPERACIONES", "secK": "Actividades críticas", "secO": "Otras actividades", "kpiK": "en críticas", "act": {"GROUND SUPPORT": ["Ancladores", "Ground Support · Jumbo anclador", 1], "DEVELOPMENT": ["Lineales", "Development · Jumbo lineal", 2], "MUCK": ["Scooperos", "Muck · Scoop tram", 3], "HAULAGE": ["Camiones bajo perfil", "Haulage"], "VOLADURAS": ["Voladuras", ""], "RETRO EXCAVADORA": ["Retroexcavadora y servicios", ""], "BL": ["Barrenación larga", "BL · Simba, inyección y voladuras"], "CONCRETO": ["Concreto", "Alpha y trompo"], "ACARREO": ["Acarreo y apoyo", ""], "MINERO CONTINUO": ["Minero continuo", ""]}, "acceso": {"tablero": "operacion", "supabaseUrl": "", "anonKey": "", "urls": {"operacion": "https://carlostorreblanca-oss.github.io/Tablero-Supervision-Mina/", "mantenimiento": "https://carlostorreblanca-oss.github.io/Tablero-Supervision-Mantenimiento/"}}}</script>
 <script>
-// Se llama hasta que la persona inicia sesión y su cuenta tiene permiso (ver acceso.js)
+// Se llama hasta que la persona entra con su usuario y clave (ver acceso.js)
 window.iniciarTablero=(D)=>{
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -328,7 +328,6 @@ window.addEventListener('hashchange',fromHash);
 fromHash();
 };
 </script>
-<script src="msal-browser.min.js"></script>
 <script src="acceso.js"></script>
 </body>
 </html>

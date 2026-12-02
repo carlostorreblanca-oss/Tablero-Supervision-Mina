@@ -1,8 +1,9 @@
 # Tablero de Supervisión (COMINVI · Mina Aranzazu)
 
-Acceso solo con cuenta de Microsoft 365. Esta página **no contiene datos**: al iniciar sesión, lee el personal desde OneDrive
-(carpeta "Tablero Supervisores - datos") con los permisos de la persona. Sin permiso, no ve nada.
+Acceso con usuario y clave. Esta página **no contiene datos del personal**: después de entrar, el servidor
+(Supabase) entrega solo el tablero asignado al usuario, con una sesión que se cierra tras 10 minutos sin uso.
 
-- `acceso.js`: inicio de sesión (MSAL), cierre tras 10 minutos sin uso y panel "Administrar accesos".
-- `msal-browser.min.js`: biblioteca oficial de Microsoft (@azure/msal-browser 4.30.0).
-- La configuración (clientId, ids de OneDrive) está en `<script id="conf">` de `index.html`.
+- `acceso.js`: inicio de sesión, cambio de clave obligatorio al primer ingreso, cierre por inactividad.
+- Los usuarios se administran solo desde el artefacto master (alta, bloqueo, restablecer clave, bitácora).
+- `supabaseUrl` y `anonKey` en `<script id="conf">` son públicos por diseño: solo permiten llamar las
+  funciones de inicio de sesión; las tablas no están expuestas.
