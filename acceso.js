@@ -73,7 +73,8 @@ const logo = (document.querySelector('.top img') || {}).src || '';
 async function rpc(fn, args) {
   const r = await fetch(A.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, {
     method: 'POST', cache: 'no-store',
-    headers: { 'Content-Type': 'application/json', apikey: A.anonKey, Authorization: 'Bearer ' + A.anonKey },
+    headers: Object.assign({ 'Content-Type': 'application/json', apikey: A.anonKey },
+      A.anonKey.split('.').length === 3 ? { Authorization: 'Bearer ' + A.anonKey } : {}),
     body: JSON.stringify(args)
   });
   if (!r.ok) { const e = new Error('servidor ' + r.status); e.status = r.status; throw e; }
