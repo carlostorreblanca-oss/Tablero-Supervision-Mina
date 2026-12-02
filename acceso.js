@@ -49,6 +49,9 @@ const css = `
 .greq li::before{content:'○ ';color:var(--hair)}
 .greq li.ok{color:var(--ok)}
 .greq li.ok::before{content:'✓ ';color:var(--ok)}
+.gsep{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-size:13px;color:var(--ink3)}
+.gsep::before,.gsep::after{content:'';flex:1;height:1px;background:var(--line)}
+.ghp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .gnote{margin:14px 0 0;font-size:12.5px;color:var(--ink3);line-height:1.45;text-align:center}
 .gload{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink2);font-size:15px;padding:14px 0}
 .spin{width:18px;height:18px;border:2.5px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite}
@@ -102,8 +105,11 @@ function pantallaLogin(msg, cls) {
   $('gbody').innerHTML = msgHtml(msg, cls) + `<form class="gf" id="flogin" autocomplete="on" novalidate>
 <label>Usuario<input id="lusr" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="40"></label>
 <label>Clave<div class="gpw"><input id="lpwd" name="password" type="password" autocomplete="current-password" required maxlength="64">${ojo('lpwd')}</div></label>
-<button class="gbtn" id="lbtn" type="submit">Entrar</button></form>`;
+<button class="gbtn" id="lbtn" type="submit">Entrar</button></form>
+<div class="gsep">¿No tienes usuario?</div>
+<button class="gbtn alt" id="lsol" type="button">Solicitar acceso</button>`;
   ligarOjos();
+  $('lsol').onclick = () => pantallaSolicitud();
   $('lusr').focus();
   $('flogin').onsubmit = async e => {
     e.preventDefault();
@@ -118,6 +124,32 @@ function pantallaLogin(msg, cls) {
     if (r.inactividad_min) IDLE = r.inactividad_min * 60e3;
     if (r.debe_cambiar) pantallaCambio(p, r.nombre);
     else cargar();
+  };
+}
+
+/* ---------- Solicitar acceso (personas sin usuario) ---------- */
+function pantallaSolicitud() {
+  mostrarGate();
+  $('gbody').innerHTML = msgHtml(`Escribe tus datos. El administrador revisará tu solicitud y te enviará tu usuario y clave por WhatsApp.`) + `<form class="gf" id="fsol" autocomplete="on" novalidate>
+<label>Nombre completo<input id="snom" name="name" autocomplete="name" maxlength="120" placeholder="Nombre(s) y apellidos"></label>
+<label>Celular (WhatsApp)<input id="stel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="10 dígitos"></label>
+<label class="ghp" aria-hidden="true">No llenar<input id="sext" tabindex="-1" autocomplete="off"></label>
+<button class="gbtn" id="sbtn" type="submit">Enviar solicitud</button>
+<button class="gbtn alt" id="svol" type="button">Volver a entrar</button></form>`;
+  $('snom').focus();
+  $('svol').onclick = () => pantallaLogin();
+  $('fsol').onsubmit = async e => {
+    e.preventDefault();
+    const m = $('gmsg'), nom = $('snom').value.trim().replace(/\s+/g, ' '), tel = $('stel').value.replace(/\D/g, '');
+    if (nom.split(' ').length < 2 || nom.length < 5) { m.className = 'gmsg warn'; m.textContent = 'Escribe tu nombre completo (nombre y apellidos).'; $('snom').focus(); return; }
+    if (!/^(52)?\d{10}$/.test(tel)) { m.className = 'gmsg warn'; m.textContent = 'El celular debe tener 10 dígitos.'; $('stel').focus(); return; }
+    const b = $('sbtn'); b.disabled = true; b.textContent = 'Enviando…';
+    let r;
+    try { r = await rpc('solicitar_acceso', { p_nombre: nom, p_telefono: tel, p_tablero: ESTA, p_extra: $('sext').value }); }
+    catch (_) { r = { ok: false, error: 'No hay conexión con el servidor. Intenta de nuevo.' }; }
+    if (!r.ok) { b.disabled = false; b.textContent = 'Enviar solicitud'; m.className = 'gmsg warn'; m.textContent = r.error; return; }
+    $('gbody').innerHTML = msgHtml(r.mensaje, 'ok') + `<button class="gbtn alt" id="svol2" type="button">Volver a entrar</button>`;
+    $('svol2').onclick = () => pantallaLogin();
   };
 }
 
